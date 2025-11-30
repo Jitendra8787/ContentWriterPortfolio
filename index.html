@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jitendra | Product Description Writer</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-color: #2c3e50; /* Dark Blue */
+            --accent-color: #e67e22; /* Orange for emphasis */
+            --light-bg: #f4f7f6;
+            --text-color: #333;
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Ensures smooth scrolling when clicking links */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+        }
+
+        /* NAVIGATION */
+        nav {
+            background-color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .profile-pic {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-right ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-right a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .nav-right a:hover {
+            color: var(--accent-color);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            color: var(--white);
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #d35400;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 80px 5%;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+            font-size: 2rem;
+        }
+
+        /* PROJECTS */
+        .project-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 10px;
+            width: 300px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        /* CONTACT FORM */
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .contact-info, .contact-form {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 2000; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0,0,0,0.5); 
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto; 
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%; 
+            max-width: 700px;
+            border-radius: 8px;
+            position: relative;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .sample-text {
+            background: #f9f9f9;
+            padding: 15px;
+            border-left: 4px solid var(--accent-color);
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            nav { flex-direction: column; gap: 15px; }
+            .contact-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body id="home"> <nav>
+        <div class="nav-left">
+            <img src="Pic.jpg" alt="Jitendra Profile" class="profile-pic">
+            <span class="logo-text">Jitendra</span>
+        </div>
+        <div class="nav-right">
+            <ul>
+                <li><a href="#home">Portfolio</a></li> 
+                
+                <li><a href="#about">About</a></li>
+                
+                <li><a href="#projects">Projects</a></li>
+                
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Freelance Product Description Writer</h1>
+        <p>Turning features into benefits. I write persuasive copy that drives sales and engages customers.</p>
+        <a href="#contact" class="btn">Hire Me</a>
+    </header>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <div style="max-width: 700px; margin: 0 auto; text-align: center;">
+            <p>Hi, I'm Jitendra. I specialize in creating compelling product descriptions that convert browsers into buyers. Whether you sell on Amazon, Shopify, or your own e-commerce store, I can help you highlight the value of your products.</p>
+        </div>
+    </section>
+
+    <section id="projects" style="background-color: #eef2f5;">
+        <h2>Featured Projects</h2>
+        <div class="project-grid">
+            
+            <div class="project-card">
+                <div class="project-title">Sample Product Descriptions</div>
+                <p>A collection of different writing styles (Tech, Fashion, Home) demonstrating my ability to adapt tone.</p>
+                <br>
+                <button class="btn" onclick="openModal()">View Samples</button>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">E-Commerce SEO Copy</div>
+                <p>Optimized listings for a home decor brand that increased organic traffic by 20%.</p>
+                <br>
+                <a href="#" style="color:var(--accent-color); font-weight:bold;">Coming Soon</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Get In Touch</h2>
+        <div class="contact-container">
+            
+            <div class="contact-info">
+                <h3>Contact Details</h3>
+                <p><strong>Phone:</strong> +91 9198277089</p>
+                <p><strong>Email:</strong> jitendraprjapati6746@gmail.com</p>
+                <p><strong>Location:</strong> India</p>
+                <br>
+                <p>Available for freelance projects immediately.</p>
+            </div>
+
+            <div class="contact-form">
+                <form action="mailto:jitendrprajapati6746@gmail.com" method="POST" enctype="text/plain">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Email</label>
+                        <input type="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Jitendra. All Rights Reserved.</p>
+    </footer>
+
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 style="margin-top: 0;">Sample Product Descriptions</h2>
+            <p><strong>Project:</strong> Write sample product descriptions for my portfolio.</p>
+            <hr><br>
+
+            <h3>1. Tech Gadget: Wireless Noise-Canceling Headphones</h3>
+            <div class="sample-text">
+                <strong>Headline:</strong> Immerse Yourself in Pure Sound.<br><br>
+                <strong>Body:</strong> Shut out the world and tune into your music. Our new X-200 Wireless Headphones feature advanced Active Noise Cancellation tailored for the modern commuter. With a 30-hour battery life and plush memory foam ear cups, you can enjoy studio-quality audio from your morning commute to your late-night gaming sessions.
+            </div>
+
+            <h3>2. Fashion: Genuine Leather Messenger Bag</h3>
+            <div class="sample-text">
+                <strong>Headline:</strong> Timeless Style Meets Modern Utility.<br><br>
+                <strong>Body:</strong> Elevate your professional look with this hand-stitched leather messenger bag. Crafted from full-grain leather that ages beautifully, it features a padded laptop sleeve and multiple organizational pockets. Perfect for the office, the coffee shop, and everywhere in between.
+            </div>
+
+            <h3>3. Home & Kitchen: Eco-Friendly Bamboo Cutting Board</h3>
+            <div class="sample-text">
+                <strong>Headline:</strong> Sustainable Prep for the Master Chef.<br><br>
+                <strong>Body:</strong> Slice, dice, and chop with confidence. This organic bamboo cutting board is naturally antimicrobial and gentle on your knives. The deep juice grooves prevent messes, making it the perfect companion for your Sunday roast or daily meal prep.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal() {
+            document.getElementById("myModal").style.display = "block";
+        }
+        function closeModal() {
+            document.getElementById("myModal").style.display = "none";
+        }
+        window.onclick = function(event) {
+            if (event.target == document.getElementById("myModal")) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+</html>
